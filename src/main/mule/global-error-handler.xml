@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<mule xmlns:email="http://www.mulesoft.org/schema/mule/email" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
-	xmlns="http://www.mulesoft.org/schema/mule/core"
-	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+<mule xmlns:outlook365="http://www.mulesoft.org/schema/mule/outlook365" xmlns:email="http://www.mulesoft.org/schema/mule/email"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
 http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
-http://www.mulesoft.org/schema/mule/email http://www.mulesoft.org/schema/mule/email/current/mule-email.xsd">
+http://www.mulesoft.org/schema/mule/email http://www.mulesoft.org/schema/mule/email/current/mule-email.xsd
+http://www.mulesoft.org/schema/mule/outlook365 http://www.mulesoft.org/schema/mule/outlook365/current/mule-outlook365.xsd">
 	<error-handler name="global-error-handler" doc:id="de9955d1-5dd8-4413-9527-daa9f659af66" >
 		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="15cc8f15-53ee-497c-a354-356487a20eee" type="ANY">
 			<ee:transform doc:name="Transform Message" doc:id="734aab6b-0ca5-4e71-8d33-9c25a1e1c332" >
@@ -19,13 +20,13 @@ output application/java
 }]]></ee:set-payload>
 				</ee:message>
 			</ee:transform>
-			<email:send doc:name="Send" doc:id="4ef65f4c-80df-40fb-bc49-8f98cc3f61b2" config-ref="Email_SMTP1" toAddresses="#[p('smtp.to') splitBy &quot;,&quot;]" fromAddress="${secure::smtp.user}" subject="#[&quot;*** E-mail Notification: &quot; ++ p('app.env') ++ &quot; Kind Attention *** Error Alert in  &quot; ++ p('app.name')]">
+			<!-- [STUDIO:"Send"]<email:send doc:name="Send" doc:id="4ef65f4c-80df-40fb-bc49-8f98cc3f61b2" config-ref="Email_SMTP" toAddresses="#[p('smtp.to') splitBy &quot;,&quot;&#93;" fromAddress="${secure::smtp.user}" subject="#[&quot;*** E-mail Notification: &quot; ++ p('app.env') ++ &quot; Kind Attention *** Error Alert in  &quot; ++ p('app.name')&#93;">
 				<email:body contentType="text/html" encoding="UTF-8">
 					<email:content ><![CDATA[#[%dw 2.0
 output application/xml
 skipNullOn="everywhere"
 
----
+&#45;&#45;-
 {
     "html":{
         "body":{
@@ -59,9 +60,29 @@ skipNullOn="everywhere"
             }
         }
     }
-}]]]></email:content>
+}&#93;&#93;&#93;></email:content>
 				</email:body>
-			</email:send>
+			</email:send> [STUDIO] -->
+			<outlook365:send-mail userId="${outlook.user}" doc:name="Send mail" doc:id="6e2f8cfc-275c-4382-bfbe-5a051bc2dfc9" config-ref="Outlook365_Outlook365_Config">
+				<outlook365:message ><![CDATA[#[%dw 2.0
+output application/json
+---
+{
+    "message": {
+        "subject": "*** E-mail Notification: " ++ p('app.env') ++ " Kind Attention *** Error Alert in " ++ p('app.name'),
+        "body": {
+            "contentType": "HTML",
+            "content": "<html><body><div><div><h2>Alert from Mulesoft</h2></div><div><p>Hi,</p><p>Greetings!!!</p><p>Error while processing, please take corrective action.</p></div><div><table width='40%' border='1' cellspacing='0'><tr><th>InterfaceName</th><td>" ++ p('app.name') ++ "</td></tr><tr><th>Error Type</th><td>" ++ ((error.errorType.namespace default "MULE") ++ ":" ++ (error.errorType.identifier default "N/A")) ++ "</td></tr><tr><th>Salesforce Id</th><td>" ++ (vars.id default "N/A") ++ "</td></tr><tr><th>Error Message</th><td>" ++ (error.description default "N/A") ++ "</td></tr></table></div></div></body></html>"
+        },
+        "toRecipients": (p('smtp.to') splitBy ",") map (addr) -> {
+            "emailAddress": {
+                "address": trim(addr)
+            }
+        },
+    //    "saveToSentItems": true
+    }
+}]]]></outlook365:message>
+			</outlook365:send-mail>
 			<logger level="INFO" doc:name="Logger" doc:id="d02f9763-42e3-48c6-a82f-bbe17c30d51b" message='#["Error Email sent"]'/>
 		</on-error-propagate>
 	</error-handler>

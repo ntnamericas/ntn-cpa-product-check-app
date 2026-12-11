@@ -1,21 +1,27 @@
+app:
+  name:  "ntn-cpa-product-check-app" 
+  version: "1.0.0"  
+  env: "dev"
 http:
   host: "0.0.0.0"
   port: "8081"
-  timeout: "15000"
+outlook:
+  BaseURL: 'https://graph.microsoft.com/v1.0'  
+  tokenURL: 'https://login.microsoftonline.com/9180b8ab-ddaa-4d73-b2aa-fbf527b822c0/oauth2/v2.0/token'
+  scopes: 'https://graph.microsoft.com/.default'
+  user: 'donotreply@ntnusa.com'
 
-paURL: "https://ntn-pricingandavailability-sf-sync-dev-tpw8fz.89unfu.usa-e2.cloudhub.io/api/pricing"
-# paURL: "https://ntn-pricingandavailability-sf-sync-dev"
-
+objectstore:
+  maxEntry: '1'
+  ttl: '3300'
+  expInterval: '3599'  
 smtp:
   host: "smtp.office365.com"
-  port: "25"
-  to: "simran.modi@prowesssoft.com"  
-  
-app.env: "DEV"  
-
-
+  port: "25"  
+  to: "suman.chatterjee@prowesssoft.com,simran.modi@prowesssoft.com"
 wsdl:
   location: "https://ntnpy.opc.oracleoutsourcing.com/PY920/CPQPartsManager?wsdl"
-  svc: "CPQPartsManagerService"
+  service: "CPQPartsManagerService"
   port: "CPQPartsManagerPort"
   address: "https://ntnpy.opc.oracleoutsourcing.com:443/PY920/CPQPartsManager"
+  userName: "BIZSERVICE"

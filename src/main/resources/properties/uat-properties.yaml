@@ -1,26 +1,33 @@
+api:
+  id: "12345678" 
+
+app:
+  name:  "pricing-availability" 
+  version: "1.0.0"  
+  env: "PY/UAT"
 http:
   host: "0.0.0.0"
   port: "8081"
-  timeout: "15000"
-
-paURL: "https://ntn-pricingandavailability-sf-sync-dev-tpw8fz.89unfu.usa-e2.cloudhub.io/api/pricing"
-# paURL: "https://ntn-pricingandavailability-sf-sync-dev"
-
+  
 smtp:
   host: "smtp.office365.com"
-  port: "25"
-  to: "simran.modi@prowesssoft.com"  
+  port: "25"  
+  to: "suman.chatterjee@prowesssoft.com,simran.modi@prowesssoft.com"
   
-#app name
-app:
-  name: "ntn-cpa-product-check-app"  
-  env: "UAT"    
-
-
 wsdl:
   location: "https://ntnpy.opc.oracleoutsourcing.com/PY920/CPQPartsManager?wsdl"
-  svc: "CPQPartsManagerService"
+  service: "CPQPartsManagerService"
   port: "CPQPartsManagerPort"
   address: "https://ntnpy.opc.oracleoutsourcing.com:443/PY920/CPQPartsManager"
+  userName: "BIZSERVICE"
+  namespaces: "http://ntnusa.e1.bssv.JP57CPQ1/"
+outlook:
+  BaseURL: 'https://graph.microsoft.com/v1.0'  
+  tokenURL: 'https://login.microsoftonline.com/9180b8ab-ddaa-4d73-b2aa-fbf527b822c0/oauth2/v2.0/token'
+  scopes: 'https://graph.microsoft.com/.default'
+  user: 'donotreply@ntnusa.com'
 
-
+objectstore:
+  maxEntry: '1'
+  ttl: '3300'
+  expInterval: '3599'

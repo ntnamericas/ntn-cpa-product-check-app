@@ -1,0 +1,30 @@
+app:
+  name:  "ntn-cpa-product-check-app" 
+  version: "1.0.0"  
+  env: "dev"
+http:
+  host: "0.0.0.0"
+  port: "8081"
+  
+smtp:
+  host: "smtp.office365.com"
+  port: "25"  
+  to: "donotreply@ntnusa.com,ntnmule@prowesssoft.com"
+wsdl:
+  location: "https://ntnpd.opc.oracleoutsourcing.com/PY920/CPQPartsManager?wsdl"
+  service: "CPQPartsManagerService"
+  port: "CPQPartsManagerPort"
+  address: "https://ntnpd.opc.oracleoutsourcing.com:443/PY920/CPQPartsManager"
+  userName: "BIZSERVICE"
+  namespaces: "http://ntnusa.e1.bssv.JP57CPQ1/"
+  
+outlook:
+  BaseURL: 'https://graph.microsoft.com/v1.0'  
+  tokenURL: 'https://login.microsoftonline.com/9180b8ab-ddaa-4d73-b2aa-fbf527b822c0/oauth2/v2.0/token'
+  scopes: 'https://graph.microsoft.com/.default'
+  user: 'donotreply@ntnusa.com'
+
+objectstore:
+  maxEntry: '1'
+  ttl: '3300'
+  expInterval: '3599'  

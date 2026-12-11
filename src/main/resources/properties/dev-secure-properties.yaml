@@ -1,3 +1,10 @@
 smtp:
   user: "![hRt1ri9KnH7VngaJcayGZ0D8arLBERHy1f3i+Ca4XPI=]"
-  password:  "![Yk3HBzCPPp5RL3nOfWNzirX1mi98hVMs]"
+  password: "![OEVUB1RAzXUZjFnqchS9G5/7TrXXCDHG]"  
+  
+wsdl:
+  password: "![5CxDaSFuTAw=]"
+  
+outlook:
+  client_id: "![U13gBD8x24vFufV3KGX8YBv+HgbIQtJkKEiyApL+cR9XDBc71jLO3g==]"      
+  client_secret: "![ORz/BKcKkZwzw9mIC4Asjvqh39+jz680JM2Ax+HvGpBr57wPELBi6X3oOcc58/Mz]"  
