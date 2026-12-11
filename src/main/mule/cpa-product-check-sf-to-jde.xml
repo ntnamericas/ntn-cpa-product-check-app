@@ -38,7 +38,7 @@ ns ntn http://ntnusa.e1.bssv.JP57CPQ1/
 		soapenv#Body: {
 			ntn#getPartsDetail: {
 				parts:{
-					part:  vars."PartId",
+					part:  vars."PartId"  ,
 					requestQuantity: vars."Qty",
 				    shipTo: vars."ShipTo"
 			
@@ -92,7 +92,7 @@ error.exception.detailMessage]]></ee:set-payload>
 output application/xml
 skipNullOn="everywhere"
 
-&#45;&#45;-
+---
 {
     "html":{
         "body":{
@@ -131,7 +131,7 @@ skipNullOn="everywhere"
             }
         }
     }
-}&#93;&#93;&#93;></email:content>
+}]]]></email:content>
 						</email:body>
 					</email:send> [STUDIO] -->
 					<outlook365:send-mail doc:name="Send mail" doc:id="d312ad91-cb7f-4442-a53c-ee97c99945bf" config-ref="Outlook365_Outlook365_Config" userId="${outlook.user}">
